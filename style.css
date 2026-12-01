@@ -900,6 +900,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
    RESPONSIVE
    ========================================= */
 @media (max-width: 900px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
   .sidebar {
     transform: translateX(-100%);
   }
@@ -908,8 +915,24 @@ input[type="range"]::-webkit-slider-thumb:hover {
     transform: translateX(0);
   }
 
+  .sidebar-header {
+    padding: 20px 20px 20px 72px;
+  }
+
+  .sidebar-nav {
+    gap: 8px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+
   .main-content {
-    margin-left: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 0 16px 40px;
   }
 
@@ -917,40 +940,236 @@ input[type="range"]::-webkit-slider-thumb:hover {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
   }
 
   .topbar {
-    padding-top: 60px;
+    padding-top: 68px;
+    margin-bottom: 22px;
   }
 
   .page-title {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 }
 
 @media (max-width: 600px) {
+  .main-content {
+    padding: 0 14px 36px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .topbar-right {
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    text-align: center;
+  }
+
+  .card {
+    padding: 18px 16px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .table-card {
+    padding: 0;
+  }
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .cards-row {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .example-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hemat-cards {
-    grid-template-columns: 1fr 1fr;
+  .stat-card,
+  .formula-card,
+  .chart-card,
+  .hemat-card,
+  .boros-item {
+    min-width: 0;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-group input,
+  .form-group select {
+    min-height: 46px;
+    padding: 11px 14px;
+    font-size: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+
+  .td-actions {
+    gap: 10px;
+  }
+
+  .btn-edit,
+  .btn-hapus {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .example-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hemat-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .hemat-card {
+    padding: 16px 12px;
+  }
+
+  .hemat-value {
+    font-size: 1.15rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 
   .formula-display {
-    font-size: 1.1rem;
-    padding: 14px;
+    font-size: 1.15rem;
+    padding: 14px 12px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 
   .stat-value {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .boros-info {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .boros-value {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .ranking-item {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .ranking-nama {
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  input[type="range"] {
+    height: 10px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 119, 182, 0.35);
+    cursor: pointer;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+    text-align: center;
+  }
+}
+
+/* Layar HP kecil (320px - 375px) */
+@media (max-width: 380px) {
+  .main-content {
+    padding: 0 12px 32px;
+  }
+
+  .card {
+    padding: 16px 12px;
+  }
+
+  .table-card {
+    padding: 0;
+  }
+
+  .page-title {
+    font-size: 1.15rem;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+  }
+
+  .hemat-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .formula-display {
+    font-size: 1.05rem;
+    padding: 12px 10px;
+  }
+
+  .stat-card {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
   }
 }
